@@ -1,0 +1,147 @@
+{
+  "timestamp": "2025-10-01T12:57:34.471024",
+  "total_tests": 6,
+  "passed_tests": 6,
+  "success_rate": "100.0%",
+  "test_details": [
+    {
+      "test_name": "Admin Login - Direct Access",
+      "endpoint": "api/auth/login",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInJvbGUiOiJhZG1pbiIsImV4cCI6MTc1OTMyNTI1M30.r7AL3bysd5CXIP9oRjUmEDCk_ljLkBjxzs_94gylgVY",
+        "token_type": "bearer",
+        "user": {
+          "id": "cec6fc9f-c498-4561-a2b0-96a062fb6841",
+          "email": "admin@example.com",
+          "role": "admin",
+          "first_name": "Admin",
+          "last_name": "User"
+        }
+      }
+    },
+    {
+      "test_name": "Teacher Login - Should Require OTP",
+      "endpoint": "api/auth/login",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "message": "OTP required",
+        "otp_required": true
+      }
+    },
+    {
+      "test_name": "User Registration - Teacher",
+      "endpoint": "api/auth/register",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "message": "User registered successfully. Awaiting admin approval."
+      }
+    },
+    {
+      "test_name": "Send OTP - Admin (should work)",
+      "endpoint": "api/auth/send-otp",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "message": "OTP sent successfully"
+      }
+    },
+    {
+      "test_name": "Get Current User Info",
+      "endpoint": "api/users/me",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "id": "cec6fc9f-c498-4561-a2b0-96a062fb6841",
+        "email": "admin@example.com",
+        "role": "admin",
+        "first_name": "Admin",
+        "last_name": "User",
+        "is_approved": true,
+        "is_active": true,
+        "created_at": "2025-10-01T12:21:25.942000",
+        "profile_data": {}
+      }
+    },
+    {
+      "test_name": "Get All Users (Admin)",
+      "endpoint": "api/admin/users",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": [
+        {
+          "id": "cec6fc9f-c498-4561-a2b0-96a062fb6841",
+          "email": "admin@example.com",
+          "role": "admin",
+          "first_name": "Admin",
+          "last_name": "User",
+          "is_approved": true,
+          "is_active": true
+        },
+        {
+          "id": "9be39809-7745-46d2-8283-408507965dd2",
+          "email": "teacher_test_122843@example.com",
+          "role": "teacher",
+          "first_name": "Test",
+          "last_name": "Teacher",
+          "is_approved": true,
+          "is_active": false
+        },
+        {
+          "id": "b4cdbe2a-f721-4baf-9f3c-fd0a103fd0f2",
+          "email": "parent_test_122843@example.com",
+          "role": "parent",
+          "first_name": "Test",
+          "last_name": "Parent",
+          "is_approved": false,
+          "is_active": false
+        },
+        {
+          "id": "69ad7c6f-d447-4dc2-b6b8-407d6509a7bd",
+          "email": "teacher@example.com",
+          "role": "teacher",
+          "first_name": "Sarah",
+          "last_name": "Wilson",
+          "is_approved": true,
+          "is_active": false
+        },
+        {
+          "id": "4cbdfac3-a6ca-4016-b505-66488e8ca2c0",
+          "email": "souravsundar31@gmail.com",
+          "role": "teacher",
+          "first_name": "Sourav",
+          "last_name": "Sundar",
+          "is_approved": false,
+          "is_active": false
+        },
+        {
+          "id": "e101fa63-a1c1-4ef8-aa98-14b0474141c9",
+          "email": "meenakshir7315@gmail.com",
+          "role": "parent",
+          "first_name": "Meenakshi",
+          "last_name": "R",
+          "is_approved": false,
+          "is_active": false
+        },
+        {
+          "id": "48e83636-b21a-4309-9662-3d1b35c14364",
+          "email": "test_teacher_125734@example.com",
+          "role": "teacher",
+          "first_name": "Test",
+          "last_name": "Teacher",
+          "is_approved": false,
+          "is_active": false
+        }
+      ]
+    }
+  ]
+}

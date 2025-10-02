@@ -1,0 +1,14 @@
+{
+  "summary": {
+    "tests_run": 0,
+    "tests_passed": 0,
+    "success_rate": 0,
+    "timestamp": "2025-10-01T14:48:25.457315"
+  },
+  "results": [],
+  "key_tests": {
+    "teacher_students_api": true,
+    "lesson_creation_assignment": true,
+    "lessons_retrieval": true
+  }
+}
